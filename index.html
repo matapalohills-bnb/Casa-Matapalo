@@ -1635,6 +1635,7 @@ function renderPeriodos(){
           <button onclick="setPeriod('${esc(p)}');goTo('dashboard')" style="flex:1;background:var(--primary-light);color:var(--primary);border:none;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer;min-width:100px">🏠 Ver resumen</button>
           <button onclick="setPeriod('${esc(p)}');goTo('informe')" style="flex:1;background:#EFF6FF;color:var(--blue);border:none;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer;min-width:100px">📄 Ver informe</button>
           <button onclick="setPeriod('${esc(p)}');goTo('add')" style="flex:1;background:#F0FDF4;color:var(--green);border:none;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer;min-width:100px">➕ Agregar</button>
+          <button onclick="deleteInforme('${esc(p)}')" style="width:100%;background:#FEF2F2;color:var(--red);border:none;border-radius:10px;padding:9px 12px;font-size:12px;font-weight:700;cursor:pointer;margin-top:2px">🗑 Eliminar período</button>
         </div>`;
       }
 
@@ -1779,7 +1780,9 @@ function deleteInforme(period){
   state.periods=state.periods.filter(p=>p!==period);
   if(state.periodMeta)delete state.periodMeta[period];
   if(state.activePeriod===period)state.activePeriod=state.periods[0]||'';
-  saveState();renderPeriodBar();if(activePage==='informe')renderInforme();
+  saveState();renderPeriodBar();
+  if(activePage==='informe')renderInforme();
+  else if(activePage==='periodos')renderPeriodos();
   toast('🗑 Período eliminado');
 }
 function deleteTxFromInforme(id){
